@@ -1,7 +1,7 @@
 <h1 align="center">🧰 DevToolbox</h1>
 
 <p align="center"><strong>A fast, offline-first developer toolbox that runs entirely in your browser.</strong></p>
-<p align="center">No sign-up. No build step. No network calls. Your data never leaves the tab.</p>
+<p align="center">No sign-up. No build step. Tool inputs are processed locally in your browser.</p>
 
 <p align="center">
   <a href="https://karthik1210100.github.io/dev-toolbox/"><img src="https://img.shields.io/badge/Live%20Demo-4f46e5?style=for-the-badge&logo=github&logoColor=white" alt="Live demo" /></a>
@@ -17,7 +17,7 @@
 
 ## Why DevToolbox?
 
-Most "developer utility" sites paste your tokens, JSON and secrets into a server you don't control. DevToolbox does the opposite: **every tool runs entirely client-side** using the browser's native APIs (`crypto.subtle`, `TextEncoder`, `URL`). It works offline, installs as a PWA, and ships as plain static files — so it's fast, private, and auditable in a single read.
+The browser does the work using native APIs including `crypto.subtle`, `TextEncoder` and `URL`. You can inspect the JavaScript directly, install the app as a PWA or serve the same static files on localhost.
 
 ## ✨ Features
 
@@ -43,6 +43,22 @@ Plus: **⌘K / Ctrl-K command palette**, light & dark themes, keyboard navigatio
 **https://karthik1210100.github.io/dev-toolbox/**
 
 Open it once online and it keeps working offline — or install it from your browser's address bar.
+
+## Check offline behavior
+
+Use sample data for this check. The first visit downloads the app files. The tools should continue to process input without a connection once the service worker has cached those files.
+
+1. Open the [live demo](https://karthik1210100.github.io/dev-toolbox/) online. Wait for it to load and reload once while online.
+2. In Chrome DevTools, open **Network**, choose **Offline** in the throttling menu and reload the page. The tool list should still appear.
+3. Run the checks below without spaces or a trailing newline. Switch back to **No throttling** when finished.
+
+| Tool | Input | Expected result |
+| --- | --- | --- |
+| Base64 → Encode | `foobar` | `Zm9vYmFy` |
+| Base64 → Decode | `Zm9vYmFy` | `foobar` |
+| Hash → SHA-256 | `abc` | `ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad` |
+
+If the app fails to reload, reconnect and check **Application → Service Workers** for an active worker controlling the page. For local development, use `http://localhost:8080` as described below. Opening the HTML file directly skips the normal service worker setup.
 
 ## 🧱 Tech & design choices
 
